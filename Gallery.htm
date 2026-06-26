@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+  <!-- Reuse your main CSS -->
+  <link rel="stylesheet" href="Gallery.css">
+  <style>
+    /* Gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+    .gallery-item {
+      text-align: center;
+    }
+    .gallery-item img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,0,255,0.3);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery-item img:hover {
+      transform: scale(1.05);
+    }
+    /* Lightbox popup */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #fff;
+    }
+    .lightbox:target {
+      display: flex;
+    }
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .close-btn:hover {
+      color: #ff3366;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Gallery</h1>
+    <nav>
+      <a href="IndexRjindinoii107.htm">Home</a>
+      <a href="Carousel.htm">Characters</a>
+      <a href="Funnel music.htm">Projects</a>
+      <a href="Contact.htm">Contact</a>
+	  <a href="Gallery.htm">Gallery</a>
+    </nav>
+  </header>
+
+  <section class="gallery-grid">
+    <div class="gallery-item">
+      <a href="#img1"><img src="Copilot_20260624_120050.png"></a>
+      <h3>Overclock Faiz</h3>
+    </div>
+    <div class="gallery-item">
+      <a href="#img2"><img src="Copilot_20260624_123246.png"></a>
+      <h3>Equinox</h3>
+    </div>
+    <div class="gallery-item">
+      <a href="#img3"><img src="Faiz.png"></a>
+      <h3>Kamen Rider Faiz</h3>
+    </div>
+    <div class="gallery-item">
+      <a href="#img4"><img src="Kivala.png"></a>
+      <h3>Kamen Rider Kivala</h3>
+    </div>
+    <div class="gallery-item">
+      <a href="#img5"><img src="Poppy.png"></a>
+      <h3>Kamen Rider Poppy</h3>
+    </div>
+	<div class="gallery-item">
+      <a href="#img5"><img src="Blacksun.png"></a>
+      <h3>Kamen Rider Blacksun</h3>
+    </div>
+  </section>
+
+  <!-- Lightbox popups -->
+  <div id="img1" class="lightbox">
+    <a href="#" class="close-btn">×</a>
+    <img src="Copilot_20260624_120050.png">
+  </div>
+  <div id="img2" class="lightbox">
+    <a href="#" class="close-btn">×</a>
+    <img src="Copilot_20260624_123246.png">
+  </div>
+  <div id="img3" class="lightbox">
+    <a href="#" class="close-btn">×</a>
+    <img src="Faiz.png">
+  </div>
+  <div id="img4" class="lightbox">
+    <a href="#" class="close-btn">×</a>
+    <img src="Kivala.png">
+  </div>
+  <div id="img5" class="lightbox">
+    <a href="#" class="close-btn">×</a>
+    <img src="Poppy.png">
+	<div id="img5" class="lightbox">
+    <a href="#" class="close-btn">×</a>
+    <img src="Blacksun.png">
+  </div>
+
+  <footer>
+    <p>© 2026 James | Crest of My MASTERPIECE</p>
+  </footer>
+</body>
+</html>

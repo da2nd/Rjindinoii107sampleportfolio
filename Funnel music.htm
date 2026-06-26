@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Pack Funnel</title>
+  <!-- Reuse the same CSS file as homepage and carousel -->
+  <link rel="stylesheet" href="Funnel music.css">
+  <style>
+    .product {
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255,0,255,0.3);
+    }
+    .rating span {
+      font-size: 2rem;
+      cursor: pointer;
+      color: gold;
+    }
+    .rating span.inactive {
+      color: rgba(255,255,255,0.3);
+    }
+    .buyBtn {
+      margin-top: 15px;
+      background: linear-gradient(90deg, #ff00cc, #3333ff);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .buyBtn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff3366, #00ccff);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Music Pack Funnel</h1>
+    <nav>
+      <a href="IndexRjindinoii107.htm">Home</a>
+      <a href="Carousel.htm">Characters</a>
+	  <a href="Funnel music.htm">Funnel music</a>
+      <a href="Contact.htm">Contact</a>
+      <a href="Carousel.htm">Characters</a>
+	  <a href="Gallery.htm">Gallery</a>
+    </nav>
+  </header>
+
+  <section class="product">
+    <img src="Copilot_20260624_131227.png" alt="Blues Band Essentials Pack" style="width:100%; border-radius:10px;">
+    <h2>🎶 Blues Band Essentials Pack</h2>
+    <p>Includes Guitar, Bass, Drums, Vocals</p>
+    <p><strong>Price:</strong> $9.99</p>
+
+    <!-- Interactive Rating -->
+    <div class="rating" id="rating">
+      <span data-value="1">★</span>
+      <span data-value="2">★</span>
+      <span data-value="3">★</span>
+      <span data-value="4">★</span>
+      <span data-value="5">★</span>
+    </div>
+    <p id="ratingText">Click to rate this pack!</p>
+
+    <!-- Buy Button -->
+    <button class="buyBtn" onclick="checkout()">Buy Now</button>
+  </section>
+
+  <footer>
+    <p>© 2026 Rj Indno II 107 | Crest of My MASTERPIECE</p>
+  </footer>
+
+  <script>
+    // ⭐ Interactive Rating System
+    const stars = document.querySelectorAll('#rating span');
+    const ratingText = document.getElementById('ratingText');
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const value = star.getAttribute('data-value');
+        updateRating(value);
+      });
+    });
+
+    function updateRating(value) {
+      stars.forEach(star => {
+        star.classList.add('inactive');
+        if (star.getAttribute('data-value') <= value) {
+          star.classList.remove('inactive');
+        }
+      });
+      ratingText.textContent = "You rated this pack " + value + " stars!";
+    }
+
+    // 🛒 Checkout Simulation
+    function checkout() {
+      alert("Redirecting to checkout for $9.99...\n(PayPal / GCash / Maya integration coming soon!)");
+    }
+  </script>
+</body>
+</html>
